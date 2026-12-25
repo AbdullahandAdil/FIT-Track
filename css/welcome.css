@@ -129,7 +129,7 @@ button {
     transform: translateX(0) scale(1);
 }
 
-/* OUTER VISUAL CARD - ORIGINAL SIZE */
+/* OUTER VISUAL CARD - ORIGINAL RECTANGULAR SIZE */
 
 .visual {
     width: 100%;
@@ -154,6 +154,9 @@ button {
         );
 
     border: 1px solid #132b47;
+
+    /* Inner square sizing reference */
+    container-type: size;
 }
 
 /* VISUAL GLOW */
@@ -187,11 +190,7 @@ button {
     opacity: .5;
 }
 
-/* =====================================
-   ALL THREE INNER SQUARE FRAMES
-   SIZE: 80%
-   RATIO: 1:1
-===================================== */
+/* ALL THREE INNER SQUARE FRAMES */
 
 .visual-one img.athlete-art,
 .visual-two img.athlete-art,
@@ -202,12 +201,19 @@ button {
 
     display: block;
 
-    width: 80% !important;
-    height: 80% !important;
+    /*
+       Same width and height calculated from
+       the smaller dimension of the outer card.
+       This guarantees a true 1:1 square.
+    */
+
+    width: min(80cqw, 80cqh, 260px) !important;
+    height: min(80cqw, 80cqh, 260px) !important;
 
     aspect-ratio: 1 / 1;
 
     max-width: none !important;
+    max-height: none !important;
 
     margin: auto;
 
