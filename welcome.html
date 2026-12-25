@@ -5,179 +5,300 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
+
   <title>Welcome to FitTrack</title>
+
   <link rel="stylesheet" href="css/welcome.css">
+  <link rel="stylesheet" href="css/cinematic.css">
+
+  <style>
+    /* Welcome slide image styling */
+    .visual .athlete-art {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .visual .visual-glow,
+    .visual .visual-ring {
+      pointer-events: none;
+    }
+  </style>
 </head>
+
 <body>
 
   <main class="welcome-screen">
 
+    <!-- HEADER -->
     <header class="topbar">
+
       <div class="brand">
-        <img src="assets/images/fittrack-logo.png" alt="FitTrack Logo">
+        <img
+          src="assets/images/fittrack-logo.png"
+          alt="FitTrack Logo"
+        >
+
         <span>FIT<span>TRACK</span></span>
       </div>
 
-      <button class="skip-btn" id="skipBtn">SKIP</button>
+      <button class="skip-btn" id="skipBtn">
+        SKIP
+      </button>
+
     </header>
 
+    <!-- ONBOARDING SLIDES -->
     <section class="onboarding" id="onboarding">
 
       <!-- SLIDE 1 -->
       <article class="slide active">
+
         <div class="visual visual-one">
+
           <div class="visual-glow"></div>
           <div class="visual-ring ring-one"></div>
           <div class="visual-ring ring-two"></div>
 
-          <svg viewBox="0 0 340 300" class="athlete-art"
-               role="img" aria-label="Athlete running">
-            <defs>
-              <linearGradient id="runnerBlue" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#42C8FF"/>
-                <stop offset="100%" stop-color="#0874FF"/>
-              </linearGradient>
-            </defs>
-            <circle cx="177" cy="54" r="27" fill="#D9E9FF"/>
-            <path d="M157 47 Q165 13 199 33 L207 55 Q183 43 157 47"
-                  fill="#101827"/>
-            <path d="M166 84 Q190 74 207 93 L225 151
-                     Q218 167 199 160 L178 120 L155 158
-                     L123 147 L143 99 Q150 88 166 84Z"
-                  fill="url(#runnerBlue)"/>
-            <path d="M148 103 L112 135 L85 119 L73 130
-                     L114 161 L165 126Z" fill="#D9E9FF"/>
-            <path d="M204 103 L236 124 L259 106 L272 116
-                     L239 153 L207 140Z" fill="#D9E9FF"/>
-            <path d="M164 148 L191 155 L167 212
-                     L122 243 L103 228 L144 190Z"
-                  fill="#E5EFFF"/>
-            <path d="M193 151 L218 147 L233 203
-                     L281 227 L270 243 L212 221 L181 179Z"
-                  fill="#AFCBFF"/>
-            <path d="M103 225 L124 237 L102 254
-                     L67 255 Q54 251 65 241Z" fill="#168BFF"/>
-            <path d="M267 230 L283 224 L303 247
-                     L290 256 L265 248Z" fill="#168BFF"/>
-            <path d="M127 84 L145 70 L159 85 L143 101Z"
-                  fill="#AFCBFF"/>
-          </svg>
+          <img
+            src="assets/images/welcome-journey.png"
+            alt="Athlete sprinting forward"
+            class="athlete-art"
+          >
 
-          <div class="floating-tag tag-one">01 <span>START</span></div>
-          <div class="floating-tag tag-two">MOVE FORWARD</div>
+          <div class="floating-tag tag-one">
+            01 <span>START</span>
+          </div>
+
+          <div class="floating-tag tag-two">
+            MOVE FORWARD
+          </div>
+
         </div>
 
         <div class="slide-content">
-          <div class="eyebrow">WELCOME TO FITTRACK</div>
-          <h1>YOUR FITNESS.<br><span>YOUR JOURNEY.</span></h1>
-          <p>Apni fitness journey shuru karo. Har din apne aap ka behtar version bano.</p>
+
+          <div class="eyebrow">
+            WELCOME TO FITTRACK
+          </div>
+
+          <h1>
+            YOUR FITNESS.<br>
+            <span>YOUR JOURNEY.</span>
+          </h1>
+
+          <p>
+            Apni fitness journey shuru karo.
+            Har din apne aap ka behtar version bano.
+          </p>
+
         </div>
+
       </article>
 
       <!-- SLIDE 2 -->
       <article class="slide">
+
         <div class="visual visual-two">
+
           <div class="visual-glow"></div>
           <div class="visual-ring ring-one"></div>
           <div class="visual-ring ring-two"></div>
 
-          <svg viewBox="0 0 340 300" class="athlete-art"
-               role="img" aria-label="Strength training">
-            <defs>
-              <linearGradient id="weightBlue" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#46D2FF"/>
-                <stop offset="100%" stop-color="#0874FF"/>
-              </linearGradient>
-            </defs>
-            <circle cx="170" cy="54" r="27" fill="#E3EEFF"/>
-            <path d="M144 50 Q149 18 180 25 Q198 28 199 52
-                     Q174 37 144 50Z" fill="#111827"/>
-            <path d="M143 87 Q169 73 196 89 L216 154
-                     L193 170 L169 126 L145 167
-                     L120 153Z" fill="url(#weightBlue)"/>
-            <path d="M143 99 L104 119 L75 95 L64 109
-                     L103 145 L151 125Z" fill="#DCE9FF"/>
-            <path d="M196 99 L231 117 L262 93 L274 108
-                     L234 145 L190 126Z" fill="#DCE9FF"/>
-            <path d="M155 158 L185 158 L177 223
-                     L142 248 L126 235 L151 205Z" fill="#AFCBFF"/>
-            <path d="M184 158 L208 151 L220 207
-                     L246 238 L228 249 L193 216Z" fill="#E7F0FF"/>
-            <rect x="44" y="82" width="252" height="9" rx="4"
-                  fill="url(#weightBlue)"/>
-            <rect x="37" y="66" width="14" height="41" rx="4"
-                  fill="#168BFF"/>
-            <rect x="25" y="72" width="13" height="29" rx="4"
-                  fill="#42C8FF"/>
-            <rect x="290" y="66" width="14" height="41" rx="4"
-                  fill="#168BFF"/>
-            <rect x="303" y="72" width="13" height="29" rx="4"
-                  fill="#42C8FF"/>
-          </svg>
+          <img
+            src="assets/images/welcome-strength.png"
+            alt="Athlete performing dumbbell workout"
+            class="athlete-art"
+          >
 
-          <div class="floating-tag tag-one">TRAIN SMARTER</div>
-          <div class="floating-tag tag-two">STAY STRONG</div>
+          <div class="floating-tag tag-one">
+            TRAIN SMARTER
+          </div>
+
+          <div class="floating-tag tag-two">
+            STAY STRONG
+          </div>
+
         </div>
 
         <div class="slide-content">
-          <div class="eyebrow">BUILT FOR YOUR GOALS</div>
-          <h1>TRAIN <span>SMARTER.</span><br>GET STRONGER.</h1>
-          <p>Workouts, exercises aur training plans ke saath apni strength ko agle level tak le jao.</p>
+
+          <div class="eyebrow">
+            BUILT FOR YOUR GOALS
+          </div>
+
+          <h1>
+            TRAIN <span>SMARTER.</span><br>
+            GET STRONGER.
+          </h1>
+
+          <p>
+            Workouts, exercises aur training plans
+            ke saath apni strength ko agle level
+            tak le jao.
+          </p>
+
         </div>
+
       </article>
 
       <!-- SLIDE 3 -->
       <article class="slide">
+
         <div class="visual visual-three">
+
           <div class="visual-glow"></div>
           <div class="visual-ring ring-one"></div>
           <div class="visual-ring ring-two"></div>
 
-          <svg viewBox="0 0 340 300" class="athlete-art"
-               role="img" aria-label="Fitness progress chart">
+          <svg
+            viewBox="0 0 340 300"
+            class="athlete-art"
+            role="img"
+            aria-label="Fitness progress chart"
+          >
+
             <defs>
-              <linearGradient id="chartBlue" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#0874FF" stop-opacity=".05"/>
-                <stop offset="100%" stop-color="#42C8FF" stop-opacity=".7"/>
+              <linearGradient
+                id="chartBlue"
+                x1="0"
+                y1="1"
+                x2="0"
+                y2="0"
+              >
+                <stop
+                  offset="0%"
+                  stop-color="#0874FF"
+                  stop-opacity=".05"
+                />
+
+                <stop
+                  offset="100%"
+                  stop-color="#42C8FF"
+                  stop-opacity=".7"
+                />
               </linearGradient>
             </defs>
-            <rect x="54" y="32" width="232" height="225" rx="22"
-                  fill="#101B2B" stroke="#24466B" stroke-width="2"/>
-            <text x="78" y="65" fill="#AFCBFF" font-size="12">YOUR PROGRESS</text>
-            <text x="78" y="103" fill="white" font-size="31"
-                  font-weight="bold">+28%</text>
-            <text x="78" y="123" fill="#42C8FF" font-size="11">KEEP GOING</text>
-            <path d="M76 218 L110 190 L145 201 L181 156
-                     L218 167 L263 115 L263 229 L76 229Z"
-                  fill="url(#chartBlue)"/>
-            <path d="M76 218 L110 190 L145 201 L181 156
-                     L218 167 L263 115"
-                  fill="none" stroke="#25B6FF" stroke-width="4"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="263" cy="115" r="6" fill="#42C8FF"/>
-            <path d="M252 77 L262 87 L281 65"
-                  fill="none" stroke="#42C8FF" stroke-width="4"
-                  stroke-linecap="round" stroke-linejoin="round"/>
+
+            <rect
+              x="54"
+              y="32"
+              width="232"
+              height="225"
+              rx="22"
+              fill="#101B2B"
+              stroke="#24466B"
+              stroke-width="2"
+            />
+
+            <text
+              x="78"
+              y="65"
+              fill="#AFCBFF"
+              font-size="12"
+            >
+              YOUR PROGRESS
+            </text>
+
+            <text
+              x="78"
+              y="103"
+              fill="white"
+              font-size="31"
+              font-weight="bold"
+            >
+              +28%
+            </text>
+
+            <text
+              x="78"
+              y="123"
+              fill="#42C8FF"
+              font-size="11"
+            >
+              KEEP GOING
+            </text>
+
+            <path
+              d="M76 218 L110 190 L145 201 L181 156
+                 L218 167 L263 115 L263 229 L76 229Z"
+              fill="url(#chartBlue)"
+            />
+
+            <path
+              d="M76 218 L110 190 L145 201 L181 156
+                 L218 167 L263 115"
+              fill="none"
+              stroke="#25B6FF"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <circle
+              cx="263"
+              cy="115"
+              r="6"
+              fill="#42C8FF"
+            />
+
+            <path
+              d="M252 77 L262 87 L281 65"
+              fill="none"
+              stroke="#42C8FF"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
           </svg>
 
-          <div class="floating-tag tag-one">PROGRESS</div>
-          <div class="floating-tag tag-two">EVERY DAY COUNTS</div>
+          <div class="floating-tag tag-one">
+            PROGRESS
+          </div>
+
+          <div class="floating-tag tag-two">
+            EVERY DAY COUNTS
+          </div>
+
         </div>
 
         <div class="slide-content">
-          <div class="eyebrow">SMALL STEPS. BIG RESULTS.</div>
-          <h1>TRACK YOUR<br><span>PROGRESS.</span></h1>
-          <p>Apne goals, achievements aur improvements ko track karo. Apni mehnat ka result dekho.</p>
+
+          <div class="eyebrow">
+            SMALL STEPS. BIG RESULTS.
+          </div>
+
+          <h1>
+            TRACK YOUR<br>
+            <span>PROGRESS.</span>
+          </h1>
+
+          <p>
+            Apne goals, achievements aur improvements
+            ko track karo. Apni mehnat ka result dekho.
+          </p>
+
         </div>
+
       </article>
 
     </section>
 
+    <!-- BOTTOM CONTROLS -->
     <footer class="bottom-area">
+
       <div class="slide-indicators" id="indicators">
+
         <span class="indicator active"></span>
         <span class="indicator"></span>
         <span class="indicator"></span>
+
       </div>
 
       <button class="primary-btn" id="nextBtn">
@@ -185,14 +306,18 @@
       </button>
 
       <button class="login-btn" id="loginBtn">
-        Already have an account? <strong>Log in</strong>
+        Already have an account?
+        <strong>Log in</strong>
       </button>
+
     </footer>
 
+    <!-- TOAST -->
     <div class="toast" id="toast" role="status"></div>
 
   </main>
 
   <script src="js/welcome.js"></script>
+
 </body>
 </html>
