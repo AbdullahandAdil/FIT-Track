@@ -38,10 +38,8 @@ button {
     min-height: 100dvh;
     margin: auto;
     padding: 20px 23px 24px;
-
     display: flex;
     flex-direction: column;
-
     position: relative;
     overflow: hidden;
 
@@ -96,7 +94,7 @@ button {
     cursor: pointer;
 }
 
-/* ONBOARDING */
+/* ONBOARDING AREA */
 
 .onboarding {
     position: relative;
@@ -104,32 +102,118 @@ button {
     min-height: 0;
     display: grid;
     align-items: center;
+    overflow: hidden;
 }
+
+/* SLIDE BASE */
 
 .slide {
     grid-area: 1 / 1;
     width: 100%;
+    min-width: 0;
 
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 
-    transform: translateX(35px) scale(.98);
+    transform: translateX(0);
+    transition: none;
 
-    transition:
-        opacity .55s ease,
-        transform .65s cubic-bezier(.16,1,.3,1),
-        visibility .55s;
+    will-change: transform;
 }
+
+/* NORMAL ACTIVE SLIDE */
 
 .slide.active {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
 }
 
-/* OUTER VISUAL CARD - ORIGINAL RECTANGULAR SIZE */
+/*
+   FORWARD TRANSITION
+   New slide enters from right.
+   Old slide exits to left.
+*/
+
+.slide.enter-from-right {
+    z-index: 2;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: none;
+    animation: enterFromRight 680ms cubic-bezier(.22, .75, .25, 1) both;
+}
+
+.slide.exit-to-left {
+    z-index: 1;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: none;
+    animation: exitToLeft 680ms cubic-bezier(.22, .75, .25, 1) both;
+}
+
+/*
+   BACKWARD TRANSITION
+   New slide enters from left.
+   Old slide exits to right.
+*/
+
+.slide.enter-from-left {
+    z-index: 2;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: none;
+    animation: enterFromLeft 680ms cubic-bezier(.22, .75, .25, 1) both;
+}
+
+.slide.exit-to-right {
+    z-index: 1;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: none;
+    animation: exitToRight 680ms cubic-bezier(.22, .75, .25, 1) both;
+}
+
+/* SLIDE KEYFRAMES */
+
+@keyframes enterFromRight {
+    from {
+        transform: translate3d(100%, 0, 0);
+    }
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes exitToLeft {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+@keyframes enterFromLeft {
+    from {
+        transform: translate3d(-100%, 0, 0);
+    }
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes exitToRight {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(100%, 0, 0);
+    }
+}
+
+/* OUTER VISUAL CARD */
 
 .visual {
     width: 100%;
@@ -155,7 +239,6 @@ button {
 
     border: 1px solid #132b47;
 
-    /* Inner square sizing reference */
     container-type: size;
 }
 
@@ -195,17 +278,10 @@ button {
 .visual-one img.athlete-art,
 .visual-two img.athlete-art,
 .visual-three .athlete-art {
-
     position: relative;
     z-index: 2;
 
     display: block;
-
-    /*
-       Same width and height calculated from
-       the smaller dimension of the outer card.
-       This guarantees a true 1:1 square.
-    */
 
     width: min(80cqw, 80cqh, 260px) !important;
     height: min(80cqw, 80cqh, 260px) !important;
@@ -216,7 +292,6 @@ button {
     max-height: none !important;
 
     margin: auto;
-
     flex: 0 0 auto;
 
     border: 1.5px solid rgba(22,139,255,.95);
@@ -285,14 +360,12 @@ button {
     z-index: 3;
 
     background: rgba(5,19,35,.92);
-
     border: 1px solid rgba(22,139,255,.55);
     border-radius: 8px;
 
     padding: 9px 12px;
 
     color: #55C8FF;
-
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -475,7 +548,6 @@ button {
 /* SMALL HEIGHT DEVICES */
 
 @media (max-height: 690px) {
-
     .welcome-screen {
         padding-top: 12px;
         padding-bottom: 13px;
@@ -511,11 +583,16 @@ button {
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
+    .slide.enter-from-right,
+    .slide.exit-to-left,
+    .slide.enter-from-left,
+    .slide.exit-to-right {
+        animation-duration: 1ms !important;
+    }
 
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
+    .indicator,
+    .primary-btn,
+    .toast {
+        transition-duration: 1ms !important;
     }
 }
