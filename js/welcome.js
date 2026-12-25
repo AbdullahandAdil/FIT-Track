@@ -6,276 +6,206 @@ const nextBtn = document.getElementById("nextBtn");
 const skipBtn = document.getElementById("skipBtn");
 const loginBtn = document.getElementById("loginBtn");
 const toast = document.getElementById("toast");
+const onboarding = document.getElementById("onboarding");
 
 let currentSlide = 0;
-let toastTimer;
 let isTransitioning = false;
 let transitionTimer;
+let toastTimer;
 
 const TRANSITION_DURATION = 680;
 
-// Slide transition animations
-const slideAnimationStyle = document.createElement("style");
+/* ANIMATION CLASS NAMES */
 
-slideAnimationStyle.textContent = `
-  .slide.ft-enter-right {
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    animation: fitTrackEnterRight 680ms cubic-bezier(.22,1,.36,1) both;
-    z-index: 2;
-  }
+const animationClasses = [
+    "enter-from-right",
+    "exit-to-left",
+    "enter-from-left",
+    "exit-to-right"
+];
 
-  .slide.ft-exit-left {
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: none !important;
-    transform: none !important;
-    animation: fitTrackExitLeft 680ms cubic-bezier(.22,1,.36,1) both;
-    z-index: 1;
-  }
+/* UPDATE INDICATORS AND BUTTON */
 
-  .slide.ft-enter-left {
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    animation: fitTrackEnterLeft 680ms cubic-bezier(.22,1,.36,1) both;
-    z-index: 2;
-  }
-
-  .slide.ft-exit-right {
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: none !important;
-    transform: none !important;
-    animation: fitTrackExitRight 680ms cubic-bezier(.22,1,.36,1) both;
-    z-index: 1;
-  }
-
-  @keyframes fitTrackEnterRight {
-    from {
-      transform: translateX(100%);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes fitTrackExitLeft {
-    from {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(-100%);
-      opacity: 1;
-    }
-  }
-
-  @keyframes fitTrackEnterLeft {
-    from {
-      transform: translateX(-100%);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes fitTrackExitRight {
-    from {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(100%);
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .slide.ft-enter-right,
-    .slide.ft-exit-left,
-    .slide.ft-enter-left,
-    .slide.ft-exit-right {
-      animation-duration: 1ms !important;
-    }
-  }
-`;
-
-document.head.appendChild(slideAnimationStyle);
-
-// Update buttons and indicators
 function updateControls() {
-  indicators.forEach((indicator, i) => {
-    indicator.classList.toggle("active", i === currentSlide);
-  });
+    indicators.forEach((indicator, index) => {
+        indicator.classList.toggle(
+            "active",
+            index === currentSlide
+        );
+    });
 
-  if (currentSlide === slides.length - 1) {
-    nextBtn.innerHTML = 'GET STARTED <span>→</span>';
-    skipBtn.style.visibility = "hidden";
-  } else {
-    nextBtn.innerHTML = 'CONTINUE <span>→</span>';
-    skipBtn.style.visibility = "visible";
-  }
+    if (currentSlide === slides.length - 1) {
+        nextBtn.innerHTML = 'GET STARTED <span>→</span>';
+        skipBtn.style.visibility = "hidden";
+    } else {
+        nextBtn.innerHTML = 'CONTINUE <span>→</span>';
+        skipBtn.style.visibility = "visible";
+    }
 }
 
-// Clean up after animation
+/* REMOVE TRANSITION CLASSES */
+
+function clearAnimationClasses(slide) {
+    slide.classList.remove(...animationClasses);
+}
+
+/* FINISH TRANSITION */
+
 function finishTransition(oldSlide, newSlide) {
-  if (oldSlide) {
-    oldSlide.classList.remove(
-      "active",
-      "ft-exit-left",
-      "ft-exit-right"
-    );
-  }
+    clearTimeout(transitionTimer);
 
-  if (newSlide) {
-    newSlide.classList.remove(
-      "ft-enter-right",
-      "ft-enter-left"
-    );
+    clearAnimationClasses(oldSlide);
+    clearAnimationClasses(newSlide);
+
+    oldSlide.classList.remove("active");
     newSlide.classList.add("active");
-  }
 
-  isTransitioning = false;
-  clearTimeout(transitionTimer);
+    isTransitioning = false;
 }
 
-// Change slide
+/* MAIN SLIDE TRANSITION */
+
 function showSlide(index, direction = 1) {
-  if (isTransitioning) return;
+    if (isTransitioning) return;
 
-  const targetIndex = Math.max(
-    0,
-    Math.min(index, slides.length - 1)
-  );
-
-  if (targetIndex === currentSlide) return;
-
-  const oldSlide = slides[currentSlide];
-  const newSlide = slides[targetIndex];
-
-  if (!oldSlide || !newSlide) return;
-
-  isTransitioning = true;
-  currentSlide = targetIndex;
-
-  // Remove previous animation classes
-  slides.forEach(slide => {
-    slide.classList.remove(
-      "ft-enter-right",
-      "ft-enter-left",
-      "ft-exit-left",
-      "ft-exit-right"
+    const targetIndex = Math.max(
+        0,
+        Math.min(index, slides.length - 1)
     );
-  });
 
-  // Prepare incoming slide
-  newSlide.classList.add("active");
+    if (targetIndex === currentSlide) return;
 
-  // Forward: new slide enters from right
-  if (direction > 0) {
-    oldSlide.classList.add("ft-exit-left");
-    newSlide.classList.add("ft-enter-right");
-  } else {
-    // Backward: new slide enters from left
-    oldSlide.classList.add("ft-exit-right");
-    newSlide.classList.add("ft-enter-left");
-  }
+    const oldSlide = slides[currentSlide];
+    const newSlide = slides[targetIndex];
 
-  updateControls();
+    if (!oldSlide || !newSlide) return;
 
-  // Finish after animation
-  transitionTimer = setTimeout(() => {
-    finishTransition(oldSlide, newSlide);
-  }, TRANSITION_DURATION + 30);
+    isTransitioning = true;
+
+    clearAnimationClasses(oldSlide);
+    clearAnimationClasses(newSlide);
+
+    /*
+       Keep the old slide visible.
+       Activate the new slide before animation.
+    */
+
+    newSlide.classList.add("active");
+
+    /*
+       Force browser to apply the initial state
+       before starting the slide animations.
+    */
+
+    void newSlide.offsetWidth;
+    void oldSlide.offsetWidth;
+
+    if (direction > 0) {
+        oldSlide.classList.add("exit-to-left");
+        newSlide.classList.add("enter-from-right");
+    } else {
+        oldSlide.classList.add("exit-to-right");
+        newSlide.classList.add("enter-from-left");
+    }
+
+    currentSlide = targetIndex;
+    updateControls();
+
+    transitionTimer = setTimeout(() => {
+        finishTransition(oldSlide, newSlide);
+    }, TRANSITION_DURATION + 50);
 }
 
-// Toast message
+/* SHOW TOAST */
+
 function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
+    if (!toast) return;
 
-  clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.classList.add("show");
 
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2600);
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2600);
 }
 
-// Continue / Get Started button
+/* CONTINUE / GET STARTED */
+
 nextBtn.addEventListener("click", () => {
-  if (isTransitioning) return;
+    if (isTransitioning) return;
 
-  if (currentSlide < slides.length - 1) {
-    showSlide(currentSlide + 1, 1);
-  } else {
-    showToast("Get Started screen abhi design hona baaki hai.");
-  }
+    if (currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1, 1);
+    } else {
+        showToast("Get Started screen abhi design hona baaki hai.");
+    }
 });
 
-// Skip button
+/* SKIP */
+
 skipBtn.addEventListener("click", () => {
-  if (isTransitioning) return;
+    if (isTransitioning) return;
 
-  showSlide(slides.length - 1, 1);
+    showSlide(slides.length - 1, 1);
 });
 
-// Login button
+/* LOGIN */
+
 loginBtn.addEventListener("click", () => {
-  showToast("Login screen agle phase mein banayenge.");
+    showToast("Login screen agle phase mein banayenge.");
 });
 
-// Touch swipe support
+/* TOUCH SWIPE SUPPORT */
+
 let touchStartX = 0;
 let touchStartY = 0;
 
-const onboarding = document.getElementById("onboarding");
-
 onboarding.addEventListener("touchstart", (event) => {
-  touchStartX = event.changedTouches[0].screenX;
-  touchStartY = event.changedTouches[0].screenY;
+    if (isTransitioning) return;
+
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
 }, { passive: true });
 
 onboarding.addEventListener("touchend", (event) => {
-  if (isTransitioning) return;
+    if (isTransitioning) return;
 
-  const endX = event.changedTouches[0].screenX;
-  const endY = event.changedTouches[0].screenY;
+    const endX = event.changedTouches[0].screenX;
+    const endY = event.changedTouches[0].screenY;
 
-  const differenceX = endX - touchStartX;
-  const differenceY = endY - touchStartY;
+    const differenceX = endX - touchStartX;
+    const differenceY = endY - touchStartY;
 
-  if (
-    Math.abs(differenceX) < 50 ||
-    Math.abs(differenceX) < Math.abs(differenceY)
-  ) {
-    return;
-  }
+    if (
+        Math.abs(differenceX) < 50 ||
+        Math.abs(differenceX) < Math.abs(differenceY)
+    ) {
+        return;
+    }
 
-  if (
-    differenceX < 0 &&
-    currentSlide < slides.length - 1
-  ) {
-    showSlide(currentSlide + 1, 1);
-  } else if (
-    differenceX > 0 &&
-    currentSlide > 0
-  ) {
-    showSlide(currentSlide - 1, -1);
-  }
+    if (
+        differenceX < 0 &&
+        currentSlide < slides.length - 1
+    ) {
+        showSlide(currentSlide + 1, 1);
+    } else if (
+        differenceX > 0 &&
+        currentSlide > 0
+    ) {
+        showSlide(currentSlide - 1, -1);
+    }
 }, { passive: true });
 
-// Initial screen
-slides.forEach((slide, i) => {
-  slide.classList.toggle("active", i === 0);
+/* INITIAL SCREEN */
+
+slides.forEach((slide, index) => {
+    clearAnimationClasses(slide);
+    slide.classList.toggle("active", index === 0);
 });
 
 currentSlide = 0;
+isTransitioning = false;
+
 updateControls();
