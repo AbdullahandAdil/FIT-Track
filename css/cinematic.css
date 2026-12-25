@@ -1,0 +1,252 @@
+
+/* =========================================
+   FITTRACK - CINEMATIC SCREEN TRANSITION
+   Splash to Welcome
+========================================= */
+
+/* SPLASH: BLUE ENERGY BURST */
+
+.splash-screen.cinematic-exit::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 20;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 50% 48%,
+            rgba(0, 183, 255, 0.95) 0%,
+            rgba(22, 139, 255, 0.55) 12%,
+            rgba(0, 70, 180, 0.25) 32%,
+            transparent 65%
+        );
+    opacity: 0;
+    transform: scale(0.15);
+    animation: splashEnergyBurst 0.75s
+        cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-screen.cinematic-exit::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: 21;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(22, 139, 255, 0.08) 43%,
+        rgba(0, 183, 255, 0.9) 50%,
+        rgba(255, 255, 255, 0.75) 52%,
+        rgba(22, 139, 255, 0.12) 59%,
+        transparent 68%
+    );
+    transform: translateX(-120%) skewX(-12deg);
+    animation: splashLightSweep 0.75s
+        cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes splashEnergyBurst {
+    0% {
+        opacity: 0;
+        transform: scale(0.15);
+    }
+
+    45% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}
+
+@keyframes splashLightSweep {
+    0% {
+        transform: translateX(-120%) skewX(-12deg);
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(120%) skewX(-12deg);
+        opacity: 0;
+    }
+}
+
+/* WELCOME: CINEMATIC LIGHT REVEAL */
+
+.welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 20;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(0, 183, 255, 0.55) 0%,
+            rgba(22, 139, 255, 0.25) 25%,
+            rgba(0, 0, 0, 0.96) 72%
+        );
+    opacity: 1;
+    animation: welcomeEnergyReveal 1.15s
+        cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-screen::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    z-index: 21;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 36%,
+        rgba(22, 139, 255, 0.08) 44%,
+        rgba(0, 183, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.7) 52%,
+        rgba(22, 139, 255, 0.1) 59%,
+        transparent 67%
+    );
+    transform: translateX(-120%) skewX(-12deg);
+    animation: welcomeLightSweep 0.95s
+        0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes welcomeEnergyReveal {
+    0% {
+        opacity: 1;
+        transform: scale(0.75);
+        filter: blur(15px);
+    }
+
+    45% {
+        opacity: 0.9;
+        transform: scale(1);
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.25);
+        filter: blur(0);
+    }
+}
+
+@keyframes welcomeLightSweep {
+    0% {
+        transform: translateX(-120%) skewX(-12deg);
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(120%) skewX(-12deg);
+        opacity: 0;
+    }
+}
+
+/* WELCOME CONTENT ENTRANCE */
+
+.welcome-screen .topbar {
+    animation: welcomeTopEntrance 0.75s
+        0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-screen .slide.active .visual {
+    animation: welcomeVisualEntrance 0.9s
+        0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-screen .slide.active .slide-content {
+    animation: welcomeTextEntrance 0.8s
+        0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.welcome-screen .bottom-area {
+    animation: welcomeBottomEntrance 0.8s
+        0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes welcomeTopEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(-22px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes welcomeVisualEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+        filter: blur(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes welcomeTextEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+        filter: blur(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes welcomeBottomEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .splash-screen.cinematic-exit::before,
+    .splash-screen.cinematic-exit::after,
+    .welcome-screen::before,
+    .welcome-screen::after,
+    .welcome-screen .topbar,
+    .welcome-screen .slide.active .visual,
+    .welcome-screen .slide.active .slide-content,
+    .welcome-screen .bottom-area {
+        animation: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+    }
+}
