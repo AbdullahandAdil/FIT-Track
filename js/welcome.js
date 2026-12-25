@@ -15,8 +15,6 @@ let toastTimer;
 
 const TRANSITION_DURATION = 680;
 
-/* ANIMATION CLASS NAMES */
-
 const animationClasses = [
     "enter-from-right",
     "exit-to-left",
@@ -24,14 +22,9 @@ const animationClasses = [
     "exit-to-right"
 ];
 
-/* UPDATE INDICATORS AND BUTTON */
-
 function updateControls() {
     indicators.forEach((indicator, index) => {
-        indicator.classList.toggle(
-            "active",
-            index === currentSlide
-        );
+        indicator.classList.toggle("active", index === currentSlide);
     });
 
     if (currentSlide === slides.length - 1) {
@@ -43,13 +36,9 @@ function updateControls() {
     }
 }
 
-/* REMOVE TRANSITION CLASSES */
-
 function clearAnimationClasses(slide) {
     slide.classList.remove(...animationClasses);
 }
-
-/* FINISH TRANSITION */
 
 function finishTransition(oldSlide, newSlide) {
     clearTimeout(transitionTimer);
@@ -62,8 +51,6 @@ function finishTransition(oldSlide, newSlide) {
 
     isTransitioning = false;
 }
-
-/* MAIN SLIDE TRANSITION */
 
 function showSlide(index, direction = 1) {
     if (isTransitioning) return;
@@ -85,17 +72,7 @@ function showSlide(index, direction = 1) {
     clearAnimationClasses(oldSlide);
     clearAnimationClasses(newSlide);
 
-    /*
-       Keep the old slide visible.
-       Activate the new slide before animation.
-    */
-
     newSlide.classList.add("active");
-
-    /*
-       Force browser to apply the initial state
-       before starting the slide animations.
-    */
 
     void newSlide.offsetWidth;
     void oldSlide.offsetWidth;
@@ -116,7 +93,11 @@ function showSlide(index, direction = 1) {
     }, TRANSITION_DURATION + 50);
 }
 
-/* SHOW TOAST */
+function goToGetStarted() {
+    if (isTransitioning) return;
+
+    window.location.href = "get-started.html";
+}
 
 function showToast(message) {
     if (!toast) return;
@@ -139,25 +120,23 @@ nextBtn.addEventListener("click", () => {
     if (currentSlide < slides.length - 1) {
         showSlide(currentSlide + 1, 1);
     } else {
-        showToast("Get Started screen abhi design hona baaki hai.");
+        goToGetStarted();
     }
 });
 
 /* SKIP */
 
 skipBtn.addEventListener("click", () => {
-    if (isTransitioning) return;
-
-    showSlide(slides.length - 1, 1);
+    goToGetStarted();
 });
 
 /* LOGIN */
 
 loginBtn.addEventListener("click", () => {
-    showToast("Login screen agle phase mein banayenge.");
+    showToast("Login screen hum agle step mein banayenge.");
 });
 
-/* TOUCH SWIPE SUPPORT */
+/* SWIPE SUPPORT */
 
 let touchStartX = 0;
 let touchStartY = 0;
