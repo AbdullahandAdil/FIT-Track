@@ -2,12 +2,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     const brand = document.getElementById("brand");
-
     const logo = document.querySelector(".logo-container");
     const name = document.querySelector(".brand-name");
     const tagline = document.querySelector(".tagline");
-
     const loader = document.getElementById("loader");
+    const splashScreen = document.getElementById("splashScreen");
 
     const progressFill = document.getElementById("progressFill");
     const progressPercent = document.getElementById("progressPercent");
@@ -69,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }, 2450);
 
-    // 7. Smooth exit animation
+    // 7. Start cinematic transition with original exit
     setTimeout(() => {
 
         brand.classList.remove("brand-move");
@@ -77,9 +76,11 @@ document.addEventListener("DOMContentLoaded", () => {
         brand.classList.add("brand-exit");
         loader.classList.add("loader-exit");
 
+        splashScreen.classList.add("cinematic-exit");
+
     }, 4450);
 
-    // 8. Open Welcome Screen after exit animation
+    // 8. Open Welcome Screen
     setTimeout(() => {
 
         window.location.href = "welcome.html";
